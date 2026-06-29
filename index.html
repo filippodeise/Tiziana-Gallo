@@ -63,9 +63,10 @@ nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
   display:flex;align-items:center;justify-content:space-between;
   padding:1.2rem 3rem;
-  transition:background 0.4s ease,backdrop-filter 0.4s ease;
+  background:rgba(58,20,20,0.97);backdrop-filter:blur(16px);
+  transition:background 0.3s ease;
 }
-nav.scrolled{background:rgba(58,20,20,0.95);backdrop-filter:blur(16px)}
+nav.scrolled{background:rgba(44,10,10,0.99);backdrop-filter:blur(16px)}
 .nav-logo{
   font-family:'Playfair Display',serif;font-style:italic;
   font-size:1.25rem;color:#fff;text-decoration:none;
@@ -572,6 +573,52 @@ footer{background:#200808;border-top:1px solid rgba(255,255,255,0.04)}
   footer .footer-top{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── MODAL ── */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:9000;
+  background:rgba(28,6,6,0.75);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;opacity:0;pointer-events:none;
+  transition:opacity 0.35s ease;
+}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+.modal-box{
+  background:#fff;border-radius:4px;
+  width:100%;max-width:620px;max-height:80vh;
+  display:flex;flex-direction:column;
+  transform:translateY(20px);transition:transform 0.35s ease;
+  box-shadow:0 24px 64px rgba(28,6,6,0.4);
+}
+.modal-backdrop.open .modal-box{transform:translateY(0)}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 2rem;border-bottom:1px solid #F0EBE6;flex-shrink:0;
+}
+.modal-header h3{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1.3rem;font-weight:700;color:#2A0E0E;
+}
+.modal-close{
+  background:none;border:none;cursor:pointer;color:#aaa;
+  font-size:1.4rem;line-height:1;padding:0.2rem;
+  transition:color 0.2s;
+}
+.modal-close:hover{color:#2A0E0E}
+.modal-body{
+  overflow-y:auto;padding:2rem;
+  font-size:0.88rem;color:#5A3030;line-height:1.8;
+}
+.modal-body h4{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:1rem;color:#2A0E0E;margin:1.5rem 0 0.5rem;
+}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p{margin-bottom:0.8rem}
+@media(max-width:600px){
+  .modal-box{max-height:90vh;border-radius:4px 4px 0 0}
+  .modal-backdrop{align-items:flex-end;padding:0}
+}
 </style>
 </head>
 <body>
@@ -582,7 +629,7 @@ footer{background:#200808;border-top:1px solid rgba(255,255,255,0.04)}
     <strong>Informativa Cookie</strong>
     <p>
       Utilizziamo cookie tecnici e analitici per migliorare la tua navigazione.
-      Leggi la <a href="#">Privacy Policy</a> e la <a href="#">Cookie Policy</a>.
+      Leggi la <a href="#" onclick="openModal('modal-privacy');return false;">Privacy Policy</a> e la <a href="#" onclick="openModal('modal-cookie');return false;">Cookie Policy</a>.
     </p>
   </div>
   <div class="cookie-actions">
@@ -1093,8 +1140,8 @@ footer{background:#200808;border-top:1px solid rgba(255,255,255,0.04)}
       Via Carlo Citerni, 15 &ndash; Garbatella, Roma &nbsp;&bull;&nbsp; P.I. 14037571008 &nbsp;&bull;&nbsp; &copy; 2024 Tiella e Panzerotti s.r.l.s.
     </div>
     <div class="footer-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Cookie Policy</a>
+      <a href="#" onclick="openModal('modal-privacy');return false;">Privacy Policy</a>
+      <a href="#" onclick="openModal('modal-cookie');return false;">Cookie Policy</a>
       <a href="mailto:tiellaepanzerotti@gmail.com">Contatti</a>
     </div>
   </div>
@@ -1156,6 +1203,75 @@ footer{background:#200808;border-top:1px solid rgba(255,255,255,0.04)}
     }
   };
 })();
+</script>
+
+<!-- PRIVACY MODAL -->
+<div class="modal-backdrop" id="modal-privacy" role="dialog" aria-modal="true" aria-label="Privacy Policy">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Privacy Policy</h3>
+      <button class="modal-close" data-close="modal-privacy" aria-label="Chiudi">&times;</button>
+    </div>
+    <div class="modal-body">
+      <h4>Titolare del trattamento</h4>
+      <p>Tiella e Panzerotti s.r.l.s. – Via Carlo Citerni, 15 – Garbatella, Roma<br/>
+      Email: tiellaepanzerotti@gmail.com &nbsp;·&nbsp; Tel: +39 06 3105 4417</p>
+      <h4>Dati raccolti</h4>
+      <p>Raccogliamo esclusivamente i dati che ci fornisci volontariamente attraverso il modulo di contatto, la newsletter o la prenotazione: nome, indirizzo email, numero di telefono.</p>
+      <h4>Finalità del trattamento</h4>
+      <p>I tuoi dati vengono utilizzati per rispondere alle tue richieste, inviare comunicazioni commerciali (newsletter) e gestire prenotazioni e ordini. Non vendiamo né cediamo i tuoi dati a terzi.</p>
+      <h4>Conservazione dei dati</h4>
+      <p>I dati vengono conservati per il tempo strettamente necessario alla finalità per cui sono stati raccolti, e comunque non oltre 24 mesi dall'ultima interazione.</p>
+      <h4>I tuoi diritti</h4>
+      <p>Hai diritto di accesso, rettifica, cancellazione e opposizione al trattamento. Puoi esercitare i tuoi diritti scrivendo a tiellaepanzerotti@gmail.com.</p>
+      <h4>Base legale</h4>
+      <p>Il trattamento si basa sul tuo consenso esplicito (art. 6, par. 1, lett. a del GDPR) e, ove applicabile, sull'esecuzione di un contratto.</p>
+      <p style="margin-top:1.5rem;font-size:0.78rem;color:#aaa">Ultimo aggiornamento: Gennaio 2024</p>
+    </div>
+  </div>
+</div>
+
+<!-- COOKIE MODAL -->
+<div class="modal-backdrop" id="modal-cookie" role="dialog" aria-modal="true" aria-label="Cookie Policy">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Cookie Policy</h3>
+      <button class="modal-close" data-close="modal-cookie" aria-label="Chiudi">&times;</button>
+    </div>
+    <div class="modal-body">
+      <h4>Cosa sono i cookie</h4>
+      <p>I cookie sono piccoli file di testo salvati sul tuo dispositivo quando visiti un sito web. Permettono al sito di ricordare le tue preferenze e migliorare la tua esperienza di navigazione.</p>
+      <h4>Cookie tecnici (sempre attivi)</h4>
+      <p>Necessari al funzionamento del sito: memorizzano le tue preferenze cookie e gestiscono la sessione di navigazione. Non richiedono consenso.</p>
+      <h4>Cookie analitici</h4>
+      <p>Utilizzati per raccogliere dati aggregati e anonimi sul comportamento degli utenti (pagine visitate, durata della visita). Ci aiutano a migliorare il sito. Attivi solo con il tuo consenso.</p>
+      <h4>Cookie di terze parti</h4>
+      <p>Potremmo utilizzare servizi di terze parti (es. Google Analytics) che installano propri cookie. Consulta le rispettive privacy policy per maggiori informazioni.</p>
+      <h4>Come gestire i cookie</h4>
+      <p>Puoi modificare le preferenze in qualsiasi momento tramite il banner presente sul sito, oppure disabilitare i cookie dal tuo browser. La disabilitazione dei cookie tecnici potrebbe compromettere alcune funzionalità del sito.</p>
+      <p style="margin-top:1.5rem;font-size:0.78rem;color:#aaa">Ultimo aggiornamento: Gennaio 2024</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal-close').forEach(btn=>{
+  btn.addEventListener('click',()=>closeModal(btn.dataset.close));
+});
+document.querySelectorAll('.modal-backdrop').forEach(el=>{
+  el.addEventListener('click',e=>{if(e.target===el)closeModal(el.id);});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') document.querySelectorAll('.modal-backdrop.open').forEach(el=>closeModal(el.id));
+});
 </script>
 </body>
 </html>
